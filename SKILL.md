@@ -41,6 +41,18 @@ SDK independently of this source-revision choice. Report the exact analyzed ref
 and keep prototype, useful subset and full compatibility estimates separate;
 repository size alone does not establish delivery time or performance gains.
 
+## Service-port qualification gates
+
+For a full-service rewrite, keep the full contract matrix as the completion gate:
+passing helpers or safe rejection of an unported path do not make that path
+implemented. Report subset qualification separately from full parity. Lead a
+requested speed/memory comparison with paired incumbent/candidate measurements
+on equivalent whole-service workloads; partial-process RSS is not that result.
+For money-bearing ports, qualify numeric transport from persisted storage through
+serialization and parsing into the decision, not just the arithmetic helper.
+Follow [native service qualification](references/native-service-compatibility.md)
+for decimal boundaries, migration bootstrap and interrupted batch recovery.
+
 ## Task routes
 
 - Shared SDKs, host registry, isolated projects: [operations](references/operations.md).
