@@ -40,7 +40,12 @@ This skill is an operations router, not a second language manual. It applies to
 ## Finish and learn
 
 Run tests, check, lint, release build and the actual program; tests may not reach
-`main`. Preserve the source contract, exact arithmetic and error behavior. A partial
+`main`. For an automated zero-findings gate, parse `blood --json lint`, not just
+its exit code: require the expected schema, genuine integer zeros in `count`,
+`errors`, `warnings` and `advice`, and an empty `findings` array. Reject malformed
+or incomplete reports. Test the gate with advice at exit zero, inconsistent
+findings, missing fields and boolean counters; command success alone can hide
+findings. Preserve the source contract, exact arithmetic and error behavior. A partial
 CLI, proxy to the old process or a successful build is not a full native service.
 Distinguish written, built, tested, published and deployed. Pre-alpha crypto/TLS
 is unaudited: not for production keys. Effects and FFI are not a sandbox.
