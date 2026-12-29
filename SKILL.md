@@ -29,6 +29,18 @@ This skill is an operations router, not a second language manual. It applies to
 5. Read the optional private host guide discovered by `scripts/sdk.py` only when
    authorized on that host. Never copy it into this public package.
 
+## Port-source selection and estimates
+
+For a port evaluation, distinguish project identity, source revision and target
+SDK as three separate choices. When the owner asks to use the project already used
+in their projects, use existing deployment/source evidence to disambiguate the
+repository; do not infer that he wants the installed snapshot or private fork.
+For a new port, evaluate fresh upstream of that identified repository unless he
+explicitly pins another revision. Preserve an existing Blood project's pinned
+SDK independently of this source-revision choice. Report the exact analyzed ref
+and keep prototype, useful subset and full compatibility estimates separate;
+repository size alone does not establish delivery time or performance gains.
+
 ## Task routes
 
 - Shared SDKs, host registry, isolated projects: [operations](references/operations.md).
