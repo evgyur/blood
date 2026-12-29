@@ -3,6 +3,10 @@
 Use upstream for syntax and these notes only for reproducible operational experience.
 No claim below is a language-wide performance result.
 
+## Recorded field notes
+
+- [Trusted discovery roots for shared skill sources](lessons/b31bebbf0f4643a0bf23cc3aecaafe3a.md).
+
 ## Search packages as well as std
 
 Symptom: a required YAML/regex/SQLite API does not appear in `std.sig`.
@@ -27,5 +31,7 @@ absolute paths across independent shell calls. Do not borrow another project's s
 Run `scripts/lesson.py record` after a task reveals a useful finding. This writes a
 private structured note with version, symptom, reproduction, fix, evidence and limits.
 After privacy review, `promote ID --reviewed-public` emits a Markdown file in
-`references/lessons/`. Review, test and explicitly commit that file. Notes are not
+`references/lessons/`. Add its relative link to this index in the same commit, so
+other agents can discover it through the field-lessons route. Review, test and
+explicitly commit both files. Notes are not
 silently inferred from private conversations and no background session scraping runs.

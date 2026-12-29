@@ -56,6 +56,7 @@ class LessonTests(unittest.TestCase):
         uid = lesson.record(self.values, self.base)
         p = Path(lesson.promote(uid, True, self.base, self.base / "public"))
         self.assertIn("Evidence", p.read_text())
+        self.assertFalse(p.read_text().endswith("\n\n"))
         with self.assertRaises(FileExistsError):
             lesson.promote(uid, True, self.base, self.base / "public")
 

@@ -45,7 +45,7 @@ def promote(uid, reviewed, state=None, root=None):
     dest = (Path(root) if root else ROOT) / "references/lessons" / (uid + ".md")
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("x") as f:
-        f.write(text)
+        f.write(text.rstrip() + "\n")
     return str(dest)
 
 
