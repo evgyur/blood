@@ -1,0 +1,4 @@
+[submodule "references/upstream"]
+	path = references/upstream
+	url = https://github.com/anomalyco/blood.git
+	branch = dev
