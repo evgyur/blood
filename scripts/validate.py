@@ -39,8 +39,11 @@ def validate(root=ROOT, expected=None):
     for email in git(root, "log", "HEAD", "--format=%ae%n%ce").splitlines():
         if not (email.endswith("@users.noreply.github.com") or email.endswith(".invalid")):
             raise ValueError("Public history contains a non-public Git email identity")
-    if not source.startswith("---\nname: blood\n") or len(source.encode()) > 10000:
+    if not source.startswith("---\nname: blood\n"):
         raise ValueError("Invalid root skill")
+    size = len(source.encode("utf-8"))
+    if size > 10000:
+        raise ValueError(f"Root skill exceeds 10000-byte limit: {size} bytes; move detailed guidance to references")
     for required in ["scripts/sdk.py", "scripts/lesson.py", "private", "pkg search", "Pre-alpha", "upstream"]:
         if required not in source:
             raise ValueError("Missing root contract: " + required)

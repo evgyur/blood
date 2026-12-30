@@ -239,6 +239,34 @@ class UpdaterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "contract"):
             validator.validate(self.repo)
 
+    def test_root_byte_limit_boundary_and_utf8(self):
+        path = self.repo / "SKILL.md"
+        source = path.read_text()
+        padding = 10000 - len(source.encode("utf-8"))
+        self.assertGreaterEqual(padding, 2)
+        path.write_text(source + " " * padding, encoding="utf-8")
+        self.assertTrue(validator.validate(self.repo)["valid"])
+        path.write_text(source + " " * padding + "x", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "10000-byte limit: 10001 bytes"):
+            validator.validate(self.repo)
+        path.write_text(source + " " * (padding - 1) + "é", encoding="utf-8")
+        self.assertEqual(len(path.read_bytes()), 10001)
+        with self.assertRaisesRegex(ValueError, "10000-byte limit: 10001 bytes"):
+            validator.validate(self.repo)
+
+    def test_service_gates_route_and_reference_required(self):
+        path = self.repo / "SKILL.md"
+        route = "references/service-port-gates.md"
+        self.assertIn(f"]({route})", path.read_text())
+        target = self.repo / route
+        content = target.read_text()
+        for gate in ["full contract matrix", "unknown outcomes", "dependency lock",
+                     "changing live grants", "strict acceptance command"]:
+            self.assertIn(gate, content)
+        target.unlink()
+        with self.assertRaisesRegex(ValueError, "Broken link"):
+            validator.validate(self.repo)
+
     def test_docs_only_change_is_in_audited_diff(self):
         (self.source / "docs").mkdir()
         (self.source / "docs/style.md").write_text("Synthetic delegated guidance.\n")
