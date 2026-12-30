@@ -21,6 +21,16 @@ Symptom: unit tests pass while a CLI entrypoint is invalid or behaves differentl
 Fix: check, lint, release-build and invoke the binary with asserted output/exit status.
 Evidence: this distinction is explicit in the official skill's finish gate.
 
+## Exercise every JSON writer branch
+
+For `std.json.Writer` in Blood 0.0.26, pair each `begin_object()` / `begin_array()`
+with its matching close on every successful branch before `finish()`. Closing the
+last nested object does not close the root. A missing close can pass check, lint
+and release build but trap at `finish()` when the branch first serves a request.
+Run the built handler with omitted, empty and populated optional subobjects;
+parse the recorder's payload, check defaults and issue a second request to the
+same process. A denied fixture may never reach the writer.
+
 ## Portable working directories
 
 Capture SDK path before changing HOME; separate `ROOT/project` from caches; reestablish

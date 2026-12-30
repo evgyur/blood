@@ -45,13 +45,49 @@ repository size alone does not establish delivery time or performance gains.
 
 For a full-service rewrite, keep the full contract matrix as the completion gate:
 passing helpers or safe rejection of an unported path do not make that path
-implemented. Report subset qualification separately from full parity. Lead a
-requested speed/memory comparison with paired incumbent/candidate measurements
+implemented. Count distinct method/path pairs separately from provider coverage:
+record policy-only denials, positive dispatches and unverified provider branches
+separately. A new provider behind an existing wildcard is not a new HTTP route.
+For each wildcard, derive the expected method × provider × operation matrix from
+both the mounted router and the handlers it delegates to. Test each operation's
+own permission and normalized payload; one successful provider call cannot
+qualify sibling operations. Keep inventory checks separate from full acceptance.
+Verify a paid proxy against both the upstream recorder and the durable ledger,
+including binary bodies, interrupted reads and replay. Trace each public entrypoint
+to the settlement code it actually invokes; an unused pricing helper is not the
+billing contract. Verify every alias against the same recorder and ledger. For protocol adapters, validate the original evidence before conversion. Bind
+creation, deltas and completion to the same response and selected model. Reject
+conflicting event names, terminal events and usage counters before settlement;
+generated stream markers, defaulted counters and local upgrades are not proof.
+Keep customer/key scope in upstream session and cache identities, not just ledger
+IDs. Test two owners reusing the same client session on the same profile.
+For paid asynchronous jobs, persist verified terminal evidence, including definitive
+refusals, before accounting. Qualify recovery through the real expiry sweep and
+same-operation retry: settle or refund exactly once without redispatch, and retain
+unknown outcomes for reconciliation. For buffered paid results, commit settlement
+before delivery. For incremental streams, allow validated nonterminal deltas, but
+withhold terminal success and `[DONE]` until verified usage commits. Test the live
+stream path separately from buffered SSE framing and ordinary JSON workers.
+Lead a requested speed/memory comparison with paired incumbent/candidate measurements
 on equivalent whole-service workloads; partial-process RSS is not that result.
+Qualify sequential and concurrent service behavior separately. Verify actual
+upstream overlap; a fast single request can hide a serialized network path.
 For money-bearing ports, qualify numeric transport from persisted storage through
 serialization and parsing into the decision, not just the arithmetic helper.
 Follow [native service qualification](references/native-service-compatibility.md)
-for decimal boundaries, migration bootstrap and interrupted batch recovery.
+for decimal boundaries, migrations, alias replay, SSE and WebSocket accounting,
+and interrupted batch recovery.
+
+When resuming an interrupted qualification, reconcile the existing binary,
+per-suite receipts and remaining processes before rebuilding or rerunning. Preserve
+verified successes on identical inputs, keep operator-confirmed results distinct
+from machine receipts, and execute only the unresolved remainder. For a changed
+Blood service build, run the full isolated regression again without asking for
+fresh permission to repeat previously passed suites. Never count an earlier
+binary's passes toward the new build. A build callback closes the build step,
+not the full-service goal. Do not mark an unrecorded active suite successful or
+silently retry its unknown effects. Use the interrupted-qualification recipe in
+the native service reference; runner hardening must not replace the remaining port.
 
 ## Task routes
 

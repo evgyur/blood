@@ -35,6 +35,59 @@ prove the external API. Deliver real vertical slices from HTTP input through dur
 effect and readback, retaining failed rows in the full contract matrix. Do not stop
 at preparation when the authorized outcome continues and no concrete blocker exists.
 
+### Paired HTTP runs with durable effects
+
+1. Start each stack as real processes on loopback with fresh equivalent synthetic
+   stores and one deterministic upstream recorder outside the measured stack.
+   Alternate which stack runs first. If the origin enters a request fingerprint,
+   reuse the same host, port and path sequentially within each pair after the first
+   listener exits. Different ephemeral ports can legitimately change ledger hashes;
+   do not strip the hash to force equality.
+2. Use identical warmup and timed requests, IDs, client settings and concurrency.
+   Compare responses, recorder calls and normalized persisted rows before accepting
+   a timing pair. For concurrent runs, map generated admission, debit, refund and
+   usage IDs to stable request identities only after checking owner, uniqueness,
+   amounts and each foreign-key link. Compare rows in canonical order: completion
+   order and autoincrement values may differ without a change in billing. Verify
+   the exact set of request IDs at the recorder, not just its call count.
+3. Record per-run latency percentiles, throughput and CPU deltas across the same
+   processes. On Linux read `Rss` and `Pss` from `/proc/<pid>/smaps_rollup` and
+   `VmHWM` from `/proc/<pid>/status`. Keep per-process peaks separate: summing
+   non-simultaneous high-water marks does not measure a simultaneous stack peak.
+   Label the route, concurrency and simulated upstream; a two-service run on one
+   route is still a workload sample, not a whole-product speedup.
+4. For streaming comparisons, delay the recorder's final chunk behind a controlled
+   barrier. Verify that the client receives the first useful event before releasing
+   the barrier, with a bounded timeout and cleanup. Measure time to first event and
+   time to completion separately. A correctly formatted SSE replay of a buffered
+   response proves framing only, not incremental delivery or first-event latency.
+
+### Detect serialization before tuning the runtime
+
+1. Hold the recorder's service time constant (e.g. 100 ms). Increment an active
+   counter under a lock before the delay, update its peak, and decrement in
+   `finally`. Do not sleep under the lock. Give the recorder enough threads and
+   listen backlog to avoid measuring the fixture's queue.
+2. Start independent persistent clients on a barrier. Run closed-loop widths
+   such as 1, 4 and 8 with the same total timed requests, warmup and unique IDs.
+   Rotate widths and alternate stack order across pairs. Stay below rate limits
+   unless testing overload. Report measured requests separately from warmup.
+3. If peak upstream concurrency stays at one while client latency rises and
+   throughput plateaus, check each hop for blocking handlers before adding CPU.
+   Recheck the same workloads after changing dispatch. Compare peak overlap,
+   p50/p95, requests/s, CPU and memory together; more workers can trade memory
+   for throughput. Keep the pre-change report bound to its original binary.
+4. Prove mixed-mode overlap on the same listeners before timing it. Give each
+   request a distinct marker, mix owners and models, and hold all final replies
+   behind one recorder latch. For example, start four JSON and four SSE clients;
+   require eight actual upstream arrivals, four distinct early content deltas,
+   responsive health reads at both hops and eight in-flight reservations with no
+   final charges before opening the latch. Release in `finally` with a bounded
+   timeout. Then match each result, model, owner, debit and refund. If profile
+   coexistence is claimed, complete a separate profile request while the latch is
+   closed; this does not prove that the profile request traversed billing. A
+   barrier proves overlap, not throughput: measure mixed-load timings separately.
+
 For state writers test rollback, concurrent callers and controlled SIGKILL before
 and after commit. Dispatch/finalization must preserve the timing of current-authority
 checks, retry conditions and evidence required by each transition. A generic success
