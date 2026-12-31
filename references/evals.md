@@ -43,6 +43,11 @@ at preparation when the authorized outcome continues and no concrete blocker exi
    reuse the same host, port and path sequentially within each pair after the first
    listener exits. Different ephemeral ports can legitimately change ledger hashes;
    do not strip the hash to force equality.
+   Before timing, send one request of each mode through both stacks and require final
+   settlement in the ledger, not just HTTP 200: a model pin that disagrees with the
+   receipt policy leaves every charge held for reconciliation. Generate timestamped
+   inputs such as a price catalogue once and give both stacks the same bytes;
+   otherwise the catalogue hash alone makes the ledgers differ.
 2. Use identical warmup and timed requests, IDs, client settings and concurrency.
    Compare responses, recorder calls and normalized persisted rows before accepting
    a timing pair. For concurrent runs, map generated admission, debit, refund and
@@ -50,6 +55,10 @@ at preparation when the authorized outcome continues and no concrete blocker exi
    amounts and each foreign-key link. Compare rows in canonical order: completion
    order and autoincrement values may differ without a change in billing. Verify
    the exact set of request IDs at the recorder, not just its call count.
+   When answers differ only at high concurrency, repeat each stack alone several
+   times before changing either one: the reference itself can be nondeterministic
+   after a cold start under load. Record the affected runs and the exact missing
+   field in the report; never normalize that field away without counting it.
 3. Record per-run latency percentiles, throughput and CPU deltas across the same
    processes. On Linux read `Rss` and `Pss` from `/proc/<pid>/smaps_rollup` and
    `VmHWM` from `/proc/<pid>/status`. Keep per-process peaks separate: summing
@@ -67,7 +76,11 @@ at preparation when the authorized outcome continues and no concrete blocker exi
 1. Hold the recorder's service time constant (e.g. 100 ms). Increment an active
    counter under a lock before the delay, update its peak, and decrement in
    `finally`. Do not sleep under the lock. Give the recorder enough threads and
-   listen backlog to avoid measuring the fixture's queue.
+   listen backlog to avoid measuring the fixture's queue. Python's
+   `ThreadingHTTPServer` defaults to `request_queue_size = 5`; set a larger class
+   value before binding, since changing the instance later has no effect. Then check
+   the candidate's connect timeout separately: dropped SYNs are retried after about
+   a second and can exceed a short limit, which looks like a provider failure.
 2. Start independent persistent clients on a barrier. Run closed-loop widths
    such as 1, 4 and 8 with the same total timed requests, warmup and unique IDs.
    Rotate widths and alternate stack order across pairs. Stay below rate limits

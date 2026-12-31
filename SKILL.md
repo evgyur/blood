@@ -29,6 +29,20 @@ This skill is an operations router, not a second language manual. It applies to
 5. Read the optional private host guide discovered by `scripts/sdk.py` only when
    authorized on that host. Never copy it into this public package.
 
+## SDK maintenance and authorized project upgrades
+
+Keep official guidance, the shared compiler default and project toolchain/dependency
+pins as separate versioned results. A scheduled maintenance tick must check both
+compiler and guidance independently; guidance-only success is not SDK health. Keep
+healthy unchanged checks model-free and report a failed branch as degraded. A manual
+scheduler run proves that execution, not a future automatic occurrence.
+
+When explicitly asked to upgrade projects, migrate their pins, matching first-party
+lockfiles, build commands and shipped native artifacts; changing only the shared
+default is insufficient. Preserve concurrent work and distinguish remote main,
+qualified working copies and live services in the result. Follow the ordered
+[project upgrade procedure](references/operations.md#authorized-project-upgrades).
+
 ## Port-source selection and estimates
 
 For a port evaluation, distinguish project identity, source revision and target
@@ -49,6 +63,9 @@ Before a service port, parity claim, benchmark or interrupted qualification, rea
 The full contract matrix remains the acceptance gate: passing suites, implemented
 routes and fully verified contracts are separate results. Preserve evidence identity,
 unknown outcomes and isolated deployment boundaries; never relax checks to close a row.
+Qualify against synthetic providers first. Paid live checks need the owner's explicit
+yes to a stated budget and key; continue the synthetic work meanwhile. Never generate
+paid video just to qualify a port: mock the provider and report live generation as unproven.
 Keep detailed recipes in these references so this router stays below 10,000 UTF-8 bytes.
 
 ## Task routes

@@ -11,6 +11,11 @@ own permission and normalized payload; one successful provider call cannot
 qualify sibling operations. Derive authorization coverage from mounted dependencies
 and manual checks. Verify customer-wide restrictions on sibling keys before provider
 availability checks; test scoped metadata visibility separately from dispatch rights.
+Take the expected result of every edge case from the running reference, including
+cases the candidate refuses. A test that asserts the candidate's own 400 turns a
+missing feature into a passing guard. Feed both sides replayed agent history (empty
+and multipart content, reasoning items, legacy or oversized tool IDs, malformed names)
+and keep a separate short list of deliberate, documented stricter refusals.
 On each continuation, select an unmet parent criterion and identify the exact
 observation that would close it. If a counter stays flat, distinguish a new
 implementation from added test coverage and name the remaining counterexample.
@@ -21,7 +26,10 @@ without inventory flags before declaring parity.
 Report passing suites, implemented routes and fully verified contracts separately:
 an inventory can exit successfully while every contract still lacks proof.
 Verify a paid proxy against both the upstream recorder and the durable ledger,
-including binary bodies, interrupted reads and replay. Separate TLS negotiation,
+including binary bodies, interrupted reads and replay. For every route, send a body
+just below and just above the reference's size limit through the real listener:
+small fixtures hide a lower framework default (see [field lessons](lessons.md)).
+Separate TLS negotiation,
 HTTP dispatch, complete response framing and durable settlement in the evidence.
 Keep the recorder running across a candidate restart: a same-process replay alone
 cannot distinguish a durable guard from an in-memory cache. Trace each public entrypoint
@@ -50,6 +58,23 @@ serialization and parsing into the decision, not just the arithmetic helper.
 Follow [native service qualification](native-service-compatibility.md)
 for decimal boundaries, migrations, alias replay, SSE and WebSocket accounting,
 and interrupted batch recovery.
+
+Run the long regression as a tracked background job and wait for its completion
+notice or exact PID. A `pgrep -f runner.py` loop matches its own shell command and
+never ends. Do not edit project, tools or the reference manifest while it runs: the
+source-bound receipt becomes stale. Run the suites touched by a change first, then
+the full regression once. Fetch the remote branch immediately before that full run and
+again before committing: a parallel change, such as an SDK migration, invalidates the
+receipt and costs a second full run. If the branch moved, merge it, rebuild with the
+merged SDK pin and rerun the full regression. Resolve generated evidence conflicts by
+regenerating the files, never by hand-merging receipts from two different binaries.
+Commit and push each fully green milestone before starting the next slice, so an
+interruption cannot mix qualified and uncompiled code.
+
+While developing a large differential suite, temporarily collect every mismatch in one
+run instead of stopping at the first: each build-and-run cycle is slow, and one cause
+often explains several rows. Restore fail-fast assertions before qualification, so a
+printed difference cannot pass as success.
 
 Bind regression, resume and benchmark receipts to the binary, source and test
 helpers, dependency lock and frozen reference manifest. Reject stale evidence
