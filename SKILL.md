@@ -57,7 +57,7 @@ Keep detailed recipes in these references so this router stays below 10,000 UTF-
 - Choosing a port and comparing complete implementations: [evals](references/evals.md).
 - SQLite/FFI and service compatibility: [native service qualification](references/native-service-compatibility.md).
 - Known pitfalls and reproducible fixes: [field lessons](references/lessons.md).
-- Maintaining the upstream pin: [refresh contract](references/maintenance.md).
+- Maintaining SDK releases and the upstream pin: [maintenance contract](references/maintenance.md).
 
 ## Finish and learn
 

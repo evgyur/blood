@@ -51,16 +51,21 @@ it does not commit or push, and a pattern scan is only a guard, not a privacy au
 Review the generated file before explicit staging. Sanitized lessons travel with
 the skill; secrets and populated host guides never do.
 
-## Upstream refresh
+## Six-hour SDK and guidance maintenance
 
-`python3 scripts/upstream.py check` is a deterministic pre-agent gate: unchanged
-returns `wakeAgent:false`, errors return an explicit blocked packet. Changed source
-stays pending until a maintainer reads `review --expected SHA`, audits its exact
-skill/license diff, then runs `apply --expected SHA --reviewed DIFF_SHA256`.
-Apply validates, commits only the gitlink/manifest and verifies remote main after
-push. It never updates the SDK, runs upstream code or rewrites our own lessons.
-A six-hour Hermes schedule can use `templates/cron-prompt.txt` and a host-local
-launcher; see [maintenance](references/maintenance.md). No GitHub Actions required.
+`python3 scripts/maintenance.py` checks both the latest stable SDK and official
+guidance on every tick. A new compiler archive is verified against matching official
+stable-channel/GitHub digests, qualified in an isolated project, then registered as
+the shared default. Existing project pins, old SDKs and version mappings stay intact.
+No SDK is installed per agent or per task. Healthy unchanged checks are model-free.
+
+The independent `scripts/upstream.py` branch keeps changed source pending until a
+maintainer audits `review --expected SHA`, then runs
+`apply --expected SHA --reviewed DIFF_SHA256`. It commits only gitlink/manifest and
+verifies remote main. Dirty documentation blocks that publication, not SDK updates;
+compiler failures likewise cannot hide guidance status. Use the existing six-hour
+Hermes job with `templates/cron-prompt.txt`; see
+[maintenance](references/maintenance.md). No GitHub Actions or second scheduler.
 
 ## License
 

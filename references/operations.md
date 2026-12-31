@@ -3,8 +3,10 @@
 A host owns one private registry, outside Git. `scripts/sdk.py` resolves an explicit
 version first, then the host default; it verifies the binary's reported version.
 The registry may point many permitted agents at one installed SDK. Do not download
-or reconstruct the compiler, signatures or examples for each task. Do not change
-SDK ownership/permissions or upgrade it as part of a documentation refresh.
+or reconstruct the compiler, signatures or examples for each task. The six-hour
+maintenance job upgrades the shared default SDK after integrity and smoke checks;
+explicit project pins and existing version mappings remain unchanged. See
+[maintenance](maintenance.md). Do not change existing SDK ownership/permissions.
 
 Use the selected SDK's installed skill for its exact syntax. The upstream submodule
 is a current reference snapshot, not evidence that a package/API exists in an older
