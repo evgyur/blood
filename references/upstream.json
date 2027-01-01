@@ -2,7 +2,7 @@
   "url": "https://github.com/anomalyco/blood.git",
   "path": "references/upstream",
   "branch": "dev",
-  "revision": "84035002ac359eb260b0deaec4dfe769206675a7",
+  "revision": "c82a4669766e3a1199c376b38d5d21dd77534cef",
   "entry": "skills/blood/SKILL.md",
   "license": "MIT"
 }
